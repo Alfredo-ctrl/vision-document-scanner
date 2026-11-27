@@ -1,20 +1,8 @@
-<p align="center">
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/DOMAIN-IMAGE%20PROCESSING-0F172A?style=flat-square&labelColor=05080F&color=0284C7" alt="DOMAIN: IMAGE PROCESSING" />
-  <img src="https://img.shields.io/badge/ENGINE-OPENCV%20%2B%20PYTHON-0F172A?style=flat-square&labelColor=05080F&color=1E293B" alt="ENGINE: OPENCV + PYTHON" />
-  <img src="https://img.shields.io/badge/TRANSFORM-4-POINT%20HOMOGRAPHY-0F172A?style=flat-square&labelColor=05080F&color=1E293B" alt="TRANSFORM: 4-POINT HOMOGRAPHY" />
-  <img src="https://img.shields.io/badge/INTERFACE-WEB%20%2B%20CLI-0F172A?style=flat-square&labelColor=05080F&color=1E293B" alt="INTERFACE: WEB + CLI" />
-</p>
-
----
-
 # Vision Document Scanner
 
-Vision Document Scanner is a small computer vision utility that turns a photo of a document into a clean scanned image. It detects the document edges, corrects perspective, converts the result to grayscale, and applies adaptive thresholding for a high contrast output.
+![interface: cli](https://img.shields.io/badge/interface-cli-101010?style=flat-square)
 
-![Vision Document Scanner interface](assets/vision-document-scanner.png)
+Vision Document Scanner is a small computer vision utility that turns a photo of a document into a clean scanned image. It detects the document edges, corrects perspective, converts the result to grayscale, and applies adaptive thresholding for a high contrast output.
 
 ## What It Does
 
@@ -36,6 +24,18 @@ pip install -r requirements.txt
 python scanner.py -i input_image.jpg -o output_image.png
 ```
 
+Tune the edge detection and thresholding when the default misses the page:
+
+```bash
+python scanner.py -i input_image.jpg -o output_image.png --canny-low 50 --canny-high 150 --block-size 21
+```
+
+Save the grayscale warp without thresholding:
+
+```bash
+python scanner.py -i input_image.jpg -o gray.png --no-threshold
+```
+
 ## Example Workflow
 
 1. Take a photo of a document on a contrasting background.
@@ -43,6 +43,18 @@ python scanner.py -i input_image.jpg -o output_image.png
 3. Open the generated PNG.
 4. If the document is not detected, try a photo with clearer edges and less blur.
 
-## Project Goal
+## Limitations
 
-The project is intentionally simple: one useful command that demonstrates document detection, perspective correction, and scan-style image processing.
+- The page needs a contrasting background and fairly straight edges; a photo taken at a steep angle or with heavy blur may fail.
+- When no four-point contour is found, the scanner falls back to the minimum-area rectangle of the largest contour, which can crop the page loosely.
+- Adaptive thresholding assumes dark text on a light page.
+
+## Development
+
+```bash
+python -m pytest
+```
+
+## Author
+
+Alfredo Ramos Olivan
